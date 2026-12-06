@@ -1,5 +1,14 @@
 # Architecture
 
+![Pipeline](figures/architecture.svg)
+
+The pipeline has four stages: ingest a PDF into one evidence index,
+retrieve the top 3 items with hybrid search and modality routing, answer
+extractively with citations, and evaluate against a hand-written QA set.
+Evaluation figures are in [figures/recall_at_k.png](figures/recall_at_k.png)
+and [figures/per_modality.png](figures/per_modality.png); the error
+analysis is in the README.
+
 ## Pipeline
 
 ```
