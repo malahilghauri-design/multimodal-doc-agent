@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b7a99"/>
+    </marker>
+  </defs>
+  <rect width="920" height="500" fill="#ffffff"/>
+  <text x="30" y="28" font-size="18" font-weight="bold" fill="#1f4e79">Multimodal document agent</text>
+  <text x="30" y="46" font-size="13" fill="#555555">Ask a question about a research paper, get an answer that cites the exact table or figure.</text>
+
+  <!-- Row 1: ingestion -->
+  <rect x="30" y="62" width="190" height="64" rx="6" fill="#f2f6fa" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="125" y="88" font-size="14" font-weight="bold" fill="#1a1a1a" text-anchor="middle">JudgeBench paper</text>
+  <text x="125" y="110" font-size="13" fill="#444444" text-anchor="middle">PDF, 27 pages</text>
+
+  <line x1="220" y1="94" x2="264" y2="94" stroke="#5b7a99" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="270" y="62" width="210" height="64" rx="6" fill="#f2f6fa" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="375" y="88" font-size="14" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Ingest (PyMuPDF)</text>
+  <text x="375" y="110" font-size="13" fill="#444444" text-anchor="middle">paragraphs, tables, figures</text>
+
+  <line x1="480" y1="94" x2="524" y2="94" stroke="#5b7a99" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="530" y="62" width="360" height="64" rx="6" fill="#f2f6fa" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="710" y="88" font-size="14" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Evidence index</text>
+  <text x="710" y="110" font-size="13" fill="#444444" text-anchor="middle">347 items: 335 text, 8 tables, 4 figures</text>
+
+  <!-- Row 2: retrieval -->
+  <rect x="30" y="182" width="190" height="64" rx="6" fill="#f2f6fa" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="125" y="208" font-size="14" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Question</text>
+  <text x="125" y="230" font-size="13" fill="#444444" text-anchor="middle">about the paper</text>
+
+  <line x1="220" y1="214" x2="264" y2="214" stroke="#5b7a99" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="270" y="182" width="210" height="64" rx="6" fill="#f2f6fa" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="375" y="208" font-size="14" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Hybrid retrieval</text>
+  <text x="375" y="230" font-size="13" fill="#444444" text-anchor="middle">TF-IDF + BM25, RRF k=60</text>
+
+  <line x1="480" y1="214" x2="524" y2="214" stroke="#5b7a99" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="530" y="182" width="360" height="64" rx="6" fill="#f2f6fa" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="710" y="208" font-size="14" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Top 3 evidence</text>
+  <text x="710" y="230" font-size="13" fill="#444444" text-anchor="middle">modality routing: named ref x3, kind x1.5</text>
+
+  <!-- Evidence feeds retrieval -->
+  <line x1="710" y1="126" x2="710" y2="176" stroke="#5b7a99" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Row 3: answering -->
+  <line x1="710" y1="246" x2="710" y2="296" stroke="#5b7a99" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="530" y="302" width="360" height="64" rx="6" fill="#f2f6fa" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="710" y="328" font-size="14" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Extractive answer</text>
+  <text x="710" y="350" font-size="13" fill="#444444" text-anchor="middle">quotes table rows and captions</text>
+
+  <line x1="530" y1="334" x2="486" y2="334" stroke="#5b7a99" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="270" y="302" width="210" height="64" rx="6" fill="#eaf3ee" stroke="#2e7d6f" stroke-width="1.5"/>
+  <text x="375" y="328" font-size="14" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Answer + citations</text>
+  <text x="375" y="350" font-size="13" fill="#444444" text-anchor="middle">[Table 1, p. 7], [Figure 2, p. 4]</text>
+
+  <rect x="30" y="302" width="190" height="64" rx="6" fill="#f2f6fa" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="125" y="328" font-size="14" font-weight="bold" fill="#1a1a1a" text-anchor="middle">No evidence?</text>
+  <text x="125" y="350" font-size="13" fill="#444444" text-anchor="middle">says so, never guesses</text>
+
+  <line x1="270" y1="334" x2="226" y2="334" stroke="#5b7a99" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Evaluation strip -->
+  <rect x="30" y="412" width="860" height="66" rx="6" fill="#eef4f8" stroke="#2e7d6f" stroke-width="1.5"/>
+  <text x="460" y="438" font-size="14" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Evaluation: 12 hand-written questions with gold evidence</text>
+  <text x="460" y="462" font-size="13" fill="#444444" text-anchor="middle">recall@3 0.833, answer hit 0.833, citation precision 0.278. Text-only baseline recall@3 0.083.</text>
+</svg>
