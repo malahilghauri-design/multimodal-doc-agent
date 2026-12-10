@@ -64,17 +64,27 @@ def ingest_pdf(path):
         text = page.get_text()
         table_caps = _captions_on_page(page, "table")
         figure_caps = _captions_on_page(page, "figure")
-        # Tables, matched to the closest caption above each table.
+        # Tables, matched to the nearest caption on the page. In this
+        # paper the caption sits just below its table (about 14 points
+        # under the table bottom), so matching only captions above the
+        # table mislabels tables: the second table on page 7 and the
+        # second table on page 18 both took the number of the table
+        # above them. The gap is measured from the caption to the
+        # nearer table edge, above or below.
         for table in page.find_tables().tables:
             rows = table.extract()
             if not rows or not any(any(c for c in r) for r in rows):
                 continue
             bbox = table.bbox
             label, title = None, ""
-            best_y = -1.0
+            best_gap = None
             for lab, tit, y0 in table_caps:
-                if y0 <= bbox[1] and y0 > best_y:
-                    label, title, best_y = lab, tit, y0
+                if y0 <= bbox[1]:
+                    gap = bbox[1] - y0
+                else:
+                    gap = y0 - bbox[3]
+                if best_gap is None or gap < best_gap:
+                    label, title, best_gap = lab, tit, gap
             if label is None and table_caps:
                 label, title = table_caps[0][0], table_caps[0][1]
             ref = label if label else f"Table (p. {pageno})"

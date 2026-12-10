@@ -88,8 +88,19 @@ def _search_text(ev):
 
 
 class Retriever:
-    def __init__(self, evidence):
+    def __init__(self, evidence, rrf_k=60, specific_boost=3.0,
+                 modality_boost=1.5, value_boost=1.5,
+                 use_tfidf=True, use_bm25=True):
+        """evidence: list of Evidence. The boost and ranker settings are
+        constructor arguments so ablations can vary them without editing
+        code. Defaults are the shipped settings."""
         self.evidence = evidence
+        self.rrf_k = rrf_k
+        self.specific_boost = specific_boost
+        self.modality_boost = modality_boost
+        self.value_boost = value_boost
+        self.use_tfidf = use_tfidf
+        self.use_bm25 = use_bm25
         self.texts = [_search_text(e) for e in evidence]
         self.vectorizer = TfidfVectorizer(stop_words="english", max_features=5000)
         self.tfidf = self.vectorizer.fit_transform(self.texts)
@@ -114,23 +125,29 @@ class Retriever:
         q = set(_tokens(query))
         return bool(q & VALUE_WORDS)
 
-    def retrieve(self, query, k=5, rrf_k=60):
+    def retrieve(self, query, k=5, rrf_k=None, reranker=None, rerank_k=10):
         """Return the top-k evidence items as (evidence, rrf_score, tfidf_score).
         tfidf_score is the raw cosine similarity and is the relevance signal;
-        rrf_score is only used for ranking."""
+        rrf_score is only used for ranking. If a reranker is given, the top
+        rerank_k lexical hits are re-ordered by it and the top k are returned.
+        rrf_k defaults to the value set on the retriever."""
+        if rrf_k is None:
+            rrf_k = self.rrf_k
         tfidf_scores = cosine_similarity(
             self.vectorizer.transform([query]), self.tfidf
         )[0]
         bm25_scores = self.bm25.scores(query)
-        tfidf_rank = sorted(
-            range(len(self.evidence)), key=lambda i: -tfidf_scores[i]
-        )
-        bm25_rank = sorted(range(len(self.evidence)), key=lambda i: -bm25_scores[i])
         fused = {}
-        for rank, idx in enumerate(tfidf_rank):
-            fused[idx] = fused.get(idx, 0.0) + 1.0 / (rrf_k + rank + 1)
-        for rank, idx in enumerate(bm25_rank):
-            fused[idx] = fused.get(idx, 0.0) + 1.0 / (rrf_k + rank + 1)
+        if self.use_tfidf:
+            tfidf_rank = sorted(
+                range(len(self.evidence)), key=lambda i: -tfidf_scores[i]
+            )
+            for rank, idx in enumerate(tfidf_rank):
+                fused[idx] = fused.get(idx, 0.0) + 1.0 / (rrf_k + rank + 1)
+        if self.use_bm25:
+            bm25_rank = sorted(range(len(self.evidence)), key=lambda i: -bm25_scores[i])
+            for rank, idx in enumerate(bm25_rank):
+                fused[idx] = fused.get(idx, 0.0) + 1.0 / (rrf_k + rank + 1)
         boost_kind = self._modality_boost(query)
         specific_ref = self._specific_ref(query)
         value_seeking = self._value_seeking(query)
@@ -140,15 +157,17 @@ class Retriever:
         for idx, score in fused.items():
             ev = self.evidence[idx]
             if specific_ref and ev.ref == specific_ref:
-                score *= 3.0
+                score *= self.specific_boost
             elif boost_kind and ev.kind == boost_kind:
-                score *= 1.5
+                score *= self.modality_boost
             if value_seeking and ev.kind == "table":
-                score *= 1.5
+                score *= self.value_boost
             boosted[idx] = score
         ranked = sorted(boosted.items(), key=lambda kv: -kv[1])
         results = []
-        for idx, score in ranked[:k]:
+        for idx, score in ranked:
             ev = self.evidence[idx]
             results.append((ev, score, float(tfidf_scores[idx])))
-        return results
+        if reranker is not None:
+            results = reranker.rerank(query, results[:rerank_k])
+        return results[:k]
