@@ -1,7 +1,7 @@
 """Plot evaluation figures from real results.
 
 Reads data/evidence.jsonl and data/qa.json, re-runs the evaluation at
-k = 1, 2, 3, 5, and writes two figures:
+k = 1, 2, 3, 5 with the semantic reranker, and writes two figures:
 
 - figures/recall_at_k.png: recall@k, multimodal agent vs text-only baseline
 - figures/per_modality.png: recall@3, answer hit and citation precision
@@ -46,11 +46,11 @@ def style(ax):
     ax.set_axisbelow(True)
 
 
-def plot_recall_at_k(evidence, qa, out):
+def plot_recall_at_k(evidence, qa, out, reranker=None):
     ks = [1, 2, 3, 5]
     multi, text_only = [], []
     for k in ks:
-        r = evaluate(evidence, qa, k=k)
+        r = evaluate(evidence, qa, k=k, reranker=reranker)
         multi.append(r["recall@%d" % k])
         text_only.append(r["text_only_recall@%d" % k])
     fig, ax = plt.subplots(figsize=(7.0, 4.2))
@@ -116,9 +116,13 @@ def plot_per_modality(qa, rows, out):
 def main():
     evidence = load_evidence(ROOT / "data" / "evidence.jsonl")
     qa = load_qa(ROOT / "data" / "qa.json")
+    from src.rerank import SemanticRanker
+
+    reranker = SemanticRanker()
     figdir = ROOT / "figures"
     figdir.mkdir(exist_ok=True)
-    curve = plot_recall_at_k(evidence, qa, figdir / "recall_at_k.png")
+    curve = plot_recall_at_k(evidence, qa, figdir / "recall_at_k.png",
+                             reranker=reranker)
     with open(ROOT / "results" / "results.json", encoding="utf-8") as f:
         rows = json.load(f)["rows"]
     plot_per_modality(qa, rows, figdir / "per_modality.png")
