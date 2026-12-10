@@ -1,0 +1,150 @@
+{
+  "n": 12,
+  "k": 3,
+  "rows": [
+    {
+      "setting": "tfidf_only",
+      "rrf_k": 60,
+      "specific_boost": 3.0,
+      "modality_boost": 1.5,
+      "value_boost": 1.5,
+      "use_tfidf": true,
+      "use_bm25": false,
+      "recall@3": 0.75,
+      "citation_precision": 0.25,
+      "answer_hit": 0.75
+    },
+    {
+      "setting": "bm25_only",
+      "rrf_k": 60,
+      "specific_boost": 3.0,
+      "modality_boost": 1.5,
+      "value_boost": 1.5,
+      "use_tfidf": false,
+      "use_bm25": true,
+      "recall@3": 0.917,
+      "citation_precision": 0.319,
+      "answer_hit": 0.917
+    },
+    {
+      "setting": "rrf_no_boosts",
+      "rrf_k": 60,
+      "specific_boost": 1.0,
+      "modality_boost": 1.0,
+      "value_boost": 1.0,
+      "use_tfidf": true,
+      "use_bm25": true,
+      "recall@3": 0.417,
+      "citation_precision": 0.139,
+      "answer_hit": 0.417
+    },
+    {
+      "setting": "rrf_default",
+      "rrf_k": 60,
+      "specific_boost": 3.0,
+      "modality_boost": 1.5,
+      "value_boost": 1.5,
+      "use_tfidf": true,
+      "use_bm25": true,
+      "recall@3": 0.833,
+      "citation_precision": 0.278,
+      "answer_hit": 0.833
+    },
+    {
+      "setting": "rrf_k10",
+      "rrf_k": 10,
+      "specific_boost": 3.0,
+      "modality_boost": 1.5,
+      "value_boost": 1.5,
+      "use_tfidf": true,
+      "use_bm25": true,
+      "recall@3": 0.917,
+      "citation_precision": 0.306,
+      "answer_hit": 0.917
+    },
+    {
+      "setting": "rrf_k30",
+      "rrf_k": 30,
+      "specific_boost": 3.0,
+      "modality_boost": 1.5,
+      "value_boost": 1.5,
+      "use_tfidf": true,
+      "use_bm25": true,
+      "recall@3": 0.833,
+      "citation_precision": 0.278,
+      "answer_hit": 0.833
+    },
+    {
+      "setting": "rrf_k100",
+      "rrf_k": 100,
+      "specific_boost": 3.0,
+      "modality_boost": 1.5,
+      "value_boost": 1.5,
+      "use_tfidf": true,
+      "use_bm25": true,
+      "recall@3": 0.833,
+      "citation_precision": 0.278,
+      "answer_hit": 0.833
+    },
+    {
+      "setting": "specific_1x",
+      "rrf_k": 60,
+      "specific_boost": 1.0,
+      "modality_boost": 1.5,
+      "value_boost": 1.5,
+      "use_tfidf": true,
+      "use_bm25": true,
+      "recall@3": 0.583,
+      "citation_precision": 0.194,
+      "answer_hit": 0.583
+    },
+    {
+      "setting": "specific_5x",
+      "rrf_k": 60,
+      "specific_boost": 5.0,
+      "modality_boost": 1.5,
+      "value_boost": 1.5,
+      "use_tfidf": true,
+      "use_bm25": true,
+      "recall@3": 0.833,
+      "citation_precision": 0.278,
+      "answer_hit": 0.833
+    },
+    {
+      "setting": "modality_1x",
+      "rrf_k": 60,
+      "specific_boost": 3.0,
+      "modality_boost": 1.0,
+      "value_boost": 1.5,
+      "use_tfidf": true,
+      "use_bm25": true,
+      "recall@3": 0.833,
+      "citation_precision": 0.278,
+      "answer_hit": 0.833
+    },
+    {
+      "setting": "value_1x",
+      "rrf_k": 60,
+      "specific_boost": 3.0,
+      "modality_boost": 1.5,
+      "value_boost": 1.0,
+      "use_tfidf": true,
+      "use_bm25": true,
+      "recall@3": 0.667,
+      "citation_precision": 0.222,
+      "answer_hit": 0.667
+    },
+    {
+      "setting": "rrf_default+rerank",
+      "rrf_k": 60,
+      "specific_boost": 3.0,
+      "modality_boost": 1.5,
+      "value_boost": 1.5,
+      "use_tfidf": true,
+      "use_bm25": true,
+      "recall@3": 1.0,
+      "citation_precision": 0.347,
+      "answer_hit": 1.0
+    }
+  ]
+}

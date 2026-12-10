@@ -1,93 +1,246 @@
 {
   "n": 12,
-  "recall@3": 0.8333333333333334,
-  "citation_precision": 0.27758333333333335,
-  "answer_hit": 0.8333333333333334,
+  "recall@3": 1.0,
+  "citation_precision": 0.3469166666666667,
+  "answer_hit": 1.0,
   "text_only_recall@3": 0.08333333333333333,
+  "ci95": {
+    "recall@3": [
+      1.0,
+      1.0
+    ],
+    "citation_precision": [
+      0.3330000000000001,
+      0.3747500000000001
+    ],
+    "answer_hit": [
+      1.0,
+      1.0
+    ],
+    "text_only_recall@3": [
+      0.0,
+      0.25
+    ]
+  },
+  "ci95_method": "percentile bootstrap over questions, 10000 resamples, seed 42",
   "rows": [
     {
       "question": "What is the overall accuracy of GPT-4o with the vanilla prompt on JudgeBench?",
       "recall@3": 1.0,
-      "citation_precision": 0.5,
+      "citation_precision": 0.333,
       "answer_hit": 1.0,
-      "text_only_recall@3": 0.0
+      "text_only_recall@3": 0.0,
+      "gold_rank": 1
     },
     {
       "question": "What is the overall accuracy of the Arena-Hard judge on JudgeBench?",
       "recall@3": 1.0,
       "citation_precision": 0.333,
       "answer_hit": 1.0,
-      "text_only_recall@3": 0.0
+      "text_only_recall@3": 0.0,
+      "gold_rank": 1
     },
     {
       "question": "What is the coding accuracy of o3-mini high on JudgeBench?",
       "recall@3": 1.0,
       "citation_precision": 0.333,
       "answer_hit": 1.0,
-      "text_only_recall@3": 0.0
+      "text_only_recall@3": 0.0,
+      "gold_rank": 1
     },
     {
       "question": "What is the overall accuracy of Skywork-Reward-Gemma-2-27B as a reward model?",
       "recall@3": 1.0,
-      "citation_precision": 0.333,
+      "citation_precision": 0.5,
       "answer_hit": 1.0,
-      "text_only_recall@3": 0.0
+      "text_only_recall@3": 0.0,
+      "gold_rank": 1
     },
     {
       "question": "What is the overall accuracy of Claude-3.5-Sonnet as a solver?",
       "recall@3": 1.0,
       "citation_precision": 0.333,
       "answer_hit": 1.0,
-      "text_only_recall@3": 0.0
+      "text_only_recall@3": 0.0,
+      "gold_rank": 1
     },
     {
       "question": "What score does Prometheus2-7b get?",
       "recall@3": 1.0,
-      "citation_precision": 0.5,
+      "citation_precision": 0.333,
       "answer_hit": 1.0,
-      "text_only_recall@3": 0.0
+      "text_only_recall@3": 0.0,
+      "gold_rank": 1
     },
     {
       "question": "What does Figure 2 show?",
       "recall@3": 1.0,
       "citation_precision": 0.333,
       "answer_hit": 1.0,
-      "text_only_recall@3": 0.0
+      "text_only_recall@3": 0.0,
+      "gold_rank": 1
     },
     {
       "question": "What does Figure 1 compare?",
       "recall@3": 1.0,
       "citation_precision": 0.333,
       "answer_hit": 1.0,
-      "text_only_recall@3": 0.0
+      "text_only_recall@3": 0.0,
+      "gold_rank": 1
     },
     {
       "question": "What does Figure 3 compare?",
       "recall@3": 1.0,
       "citation_precision": 0.333,
       "answer_hit": 1.0,
-      "text_only_recall@3": 0.0
+      "text_only_recall@3": 0.0,
+      "gold_rank": 1
     },
     {
       "question": "How many response pairs does JudgeBench contain?",
       "recall@3": 1.0,
-      "citation_precision": 0.0,
+      "citation_precision": 0.333,
       "answer_hit": 1.0,
-      "text_only_recall@3": 1.0
+      "text_only_recall@3": 1.0,
+      "gold_rank": 2
+    },
+    {
+      "question": "What are the four categories in JudgeBench?",
+      "recall@3": 1.0,
+      "citation_precision": 0.333,
+      "answer_hit": 1.0,
+      "text_only_recall@3": 0.0,
+      "gold_rank": 3
+    },
+    {
+      "question": "How does GPT-4o perform on JudgeBench compared to random guessing?",
+      "recall@3": 1.0,
+      "citation_precision": 0.333,
+      "answer_hit": 1.0,
+      "text_only_recall@3": 0.0,
+      "gold_rank": 3
+    }
+  ],
+  "lexical_recall@3": 0.8333333333333334,
+  "lexical_citation_precision": 0.2775,
+  "lexical_answer_hit": 0.8333333333333334,
+  "lexical_ci95": {
+    "recall@3": [
+      0.5833333333333334,
+      1.0
+    ],
+    "citation_precision": [
+      0.19425,
+      0.3330000000000001
+    ],
+    "answer_hit": [
+      0.5833333333333334,
+      1.0
+    ],
+    "text_only_recall@3": [
+      0.0,
+      0.25
+    ]
+  },
+  "lexical_rows": [
+    {
+      "question": "What is the overall accuracy of GPT-4o with the vanilla prompt on JudgeBench?",
+      "recall@3": 1.0,
+      "citation_precision": 0.333,
+      "answer_hit": 1.0,
+      "text_only_recall@3": 0.0,
+      "gold_rank": 1
+    },
+    {
+      "question": "What is the overall accuracy of the Arena-Hard judge on JudgeBench?",
+      "recall@3": 1.0,
+      "citation_precision": 0.333,
+      "answer_hit": 1.0,
+      "text_only_recall@3": 0.0,
+      "gold_rank": 1
+    },
+    {
+      "question": "What is the coding accuracy of o3-mini high on JudgeBench?",
+      "recall@3": 1.0,
+      "citation_precision": 0.333,
+      "answer_hit": 1.0,
+      "text_only_recall@3": 0.0,
+      "gold_rank": 1
+    },
+    {
+      "question": "What is the overall accuracy of Skywork-Reward-Gemma-2-27B as a reward model?",
+      "recall@3": 1.0,
+      "citation_precision": 0.333,
+      "answer_hit": 1.0,
+      "text_only_recall@3": 0.0,
+      "gold_rank": 1
+    },
+    {
+      "question": "What is the overall accuracy of Claude-3.5-Sonnet as a solver?",
+      "recall@3": 1.0,
+      "citation_precision": 0.333,
+      "answer_hit": 1.0,
+      "text_only_recall@3": 0.0,
+      "gold_rank": 1
+    },
+    {
+      "question": "What score does Prometheus2-7b get?",
+      "recall@3": 1.0,
+      "citation_precision": 0.333,
+      "answer_hit": 1.0,
+      "text_only_recall@3": 0.0,
+      "gold_rank": 1
+    },
+    {
+      "question": "What does Figure 2 show?",
+      "recall@3": 1.0,
+      "citation_precision": 0.333,
+      "answer_hit": 1.0,
+      "text_only_recall@3": 0.0,
+      "gold_rank": 1
+    },
+    {
+      "question": "What does Figure 1 compare?",
+      "recall@3": 1.0,
+      "citation_precision": 0.333,
+      "answer_hit": 1.0,
+      "text_only_recall@3": 0.0,
+      "gold_rank": 1
+    },
+    {
+      "question": "What does Figure 3 compare?",
+      "recall@3": 1.0,
+      "citation_precision": 0.333,
+      "answer_hit": 1.0,
+      "text_only_recall@3": 0.0,
+      "gold_rank": 1
+    },
+    {
+      "question": "How many response pairs does JudgeBench contain?",
+      "recall@3": 1.0,
+      "citation_precision": 0.333,
+      "answer_hit": 1.0,
+      "text_only_recall@3": 1.0,
+      "gold_rank": 3
     },
     {
       "question": "What are the four categories in JudgeBench?",
       "recall@3": 0.0,
       "citation_precision": 0.0,
       "answer_hit": 0.0,
-      "text_only_recall@3": 0.0
+      "text_only_recall@3": 0.0,
+      "gold_rank": 4
     },
     {
       "question": "How does GPT-4o perform on JudgeBench compared to random guessing?",
       "recall@3": 0.0,
       "citation_precision": 0.0,
       "answer_hit": 0.0,
-      "text_only_recall@3": 0.0
+      "text_only_recall@3": 0.0,
+      "gold_rank": 5
     }
-  ]
+  ],
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2 (ONNX) + lexical, 0.5/0.5 max-of-passage-and-sentence",
+  "eval_seconds": 131.5,
+  "reranker_load_seconds": 23.4
 }
