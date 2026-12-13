@@ -1,0 +1,8 @@
+condition,metric,n,correct,value,wilson95_low,wilson95_high,bootstrap95_low,bootstrap95_high
+B0 text-only,recall@3,12,1,0.083,0.015,0.354,0.0,0.25
+B1 lexical multimodal,recall@3,12,10,0.833,0.552,0.953,0.583,1.0
+B1 lexical multimodal,answer_hit,12,10,0.833,0.552,0.953,0.583,1.0
+P1 reranked,recall@3,12,12,1.0,0.758,1.0,1.0,1.0
+P1 reranked,answer_hit,12,12,1.0,0.758,1.0,1.0,1.0
+P1 citation_precision,citation_precision,12,,0.347,,,0.333,0.375
+B1 citation_precision,citation_precision,12,,0.278,,,0.194,0.333

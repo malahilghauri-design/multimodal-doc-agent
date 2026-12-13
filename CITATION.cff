@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Multimodal Document Agent: Table and Figure Evidence Retrieval With Citations"
+abstract: "Measured comparison of text-only, lexical multimodal, and cross-encoder reranked retrieval on 12 hand-written JudgeBench paper questions."
+authors:
+  - family-names: "Ghauri"
+    given-names: "Malahil"
+    affiliation: "The Islamia University of Bahawalpur"
+version: "1.0.0"
+date-released: "2026-12-12"
+license: "MIT"
+type: software

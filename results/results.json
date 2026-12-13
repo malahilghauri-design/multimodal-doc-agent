@@ -241,6 +241,6 @@
     }
   ],
   "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2 (ONNX) + lexical, 0.5/0.5 max-of-passage-and-sentence",
-  "eval_seconds": 131.5,
-  "reranker_load_seconds": 23.4
+  "eval_seconds": 111.8,
+  "reranker_load_seconds": 4.2
 }
