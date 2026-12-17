@@ -109,3 +109,6 @@ used, the headline metrics are the reranked run and the lexical-only
 run is kept alongside it under the `lexical_` keys in
 `results/results.json`, so the before/after comparison is measured on
 the same questions.
+
+## Documentation pass 17 Dec 2026
+Reranked recall@3 1.000, citation precision 0.347, McNemar p=0.500.
