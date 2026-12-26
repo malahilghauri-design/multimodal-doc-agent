@@ -1,49 +1,166 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Multimodal Document Agent by Malahil Ghauri</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#f6f1e7;color:#2b2118;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;background-image:repeating-linear-gradient(0deg,transparent 0 31px,#2563eb26 31px 32px);pointer-events:none}
-.glow{position:fixed;width:46vw;height:46vw;border-radius:50%;filter:blur(100px);opacity:.32;pointer-events:none;animation:drift 13s ease-in-out infinite alternate}
-.g1{background:#2563eb;right:-14vw;top:-16vw}.g2{background:#b45309;left:-18vw;bottom:-22vw;animation-delay:-6s}
-@keyframes drift{to{transform:translate(-5vw,5vh) scale(1.14)}}
-main{position:relative;max-width:1160px;margin:auto;padding:30px 22px 72px}
-.top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#7d6c5c;font-size:13px;letter-spacing:.13em;text-transform:uppercase}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;padding:52px 0 30px}
-h1{font-size:clamp(44px,7vw,82px);line-height:.96;margin:0 0 16px}h1 em{font-style:normal;color:#2563eb}
-.tag{font-size:clamp(19px,2.6vw,27px);line-height:1.45;color:#7d6c5c;margin:0}
-.scene{background:#fffdf7;border:2px solid #2563eb55;border-radius:4px;padding:20px;box-shadow:0 28px 70px #2563eb30;animation:float 6s ease-in-out infinite}
-.scene svg{width:100%;height:auto;display:block}.scene p{text-align:center;font-weight:700;color:#2563eb;margin:8px 0 2px;font-size:18px}
-@keyframes float{50%{transform:translateY(-8px)}}
-.dash{stroke-dasharray:14 10;animation:dash 2.4s linear infinite}@keyframes dash{to{stroke-dashoffset:-48}}
-.pulse{transform-origin:center;animation:pulse 2.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}
-.spin{transform-origin:160px 155px;animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.tilt{transform-origin:160px 120px;animation:tilt 4s ease-in-out infinite}@keyframes tilt{50%{transform:rotate(3deg)}}
-.rise{transform-origin:bottom;animation:rise 2.8s ease-in-out infinite}@keyframes rise{50%{transform:scaleY(.82)}}
-.scan{animation:scan 3.4s ease-in-out infinite}@keyframes scan{50%{transform:translateY(165px)}}
-.q{padding:24px;border-left:7px solid #b45309;background:#fffdf7;border-radius:4px;font-size:19px;line-height:1.65}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin:26px 0}
-.card{padding:22px;background:#fffdf7;border:1px solid #2563eb44;border-top:7px solid var(--c);border-radius:4px;transition:.3s}
-.card:hover{transform:translateY(-7px) rotate(-.5deg);box-shadow:0 22px 48px #2563eb33}
-.card span{color:#7d6c5c;text-transform:uppercase;letter-spacing:.1em;font-size:12px}.card strong{display:block;font-size:34px;margin:10px 0 6px;color:var(--c)}.card small{color:#7d6c5c;font-size:15px}
-h2{font-size:34px;margin:42px 0 18px}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.step{padding:22px;border-radius:4px;background:linear-gradient(150deg,var(--c),#b45309);color:#fff;min-height:145px;transition:.3s}
-.step:hover{transform:translateY(-6px) scale(1.02)}.step b{font-size:42px;opacity:.55}.step h3{font-size:22px;margin:10px 0 0}
-table{width:100%;border-collapse:collapse;background:#fffdf7;border-radius:4px;overflow:hidden}
-th,td{padding:16px;text-align:left;border-bottom:1px solid #2563eb33}th{background:#2563eb;color:#fff}tr:hover td{background:#b4530918}
-.limit{margin-top:34px;padding:22px;border:2px dashed #059669;background:#fffdf7;border-radius:4px;line-height:1.65}
-footer{margin-top:42px;color:#7d6c5c;line-height:1.7}footer a{color:#2563eb;font-weight:700}
-.reveal{opacity:0;transform:translateY(24px);transition:.75s}.reveal.on{opacity:1;transform:none}
-@media(max-width:760px){.hero{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-</style></head><body><div class="glow g1"></div><div class="glow g2"></div><main>
-<div class="top"><span>Malahil Ghauri</span><span>BS Artificial Intelligence student</span><span>Measured results, honest limits</span></div>
-<section class="hero"><div><h1>Multimodal Document Agent</h1><p class="tag">Document answers with citations a reader can verify.</p></div>
-<div class="scene"><svg viewBox="0 0 320 310" role="img" aria-label="document illustration"><rect x="80" y="35" width="165" height="235" rx="8" fill="#fff" stroke="#b45309" stroke-width="4"/><rect x="105" y="70" width="115" height="12" fill="#2563eb"/><rect x="105" y="105" width="115" height="8" fill="#b45309" opacity=".55"/><rect x="105" y="129" width="90" height="8" fill="#b45309" opacity=".55"/><rect x="105" y="153" width="65" height="8" fill="#b45309" opacity=".55"/><rect x="105" y="177" width="115" height="8" fill="#b45309" opacity=".55"/><rect x="105" y="201" width="90" height="8" fill="#b45309" opacity=".55"/><circle class="pulse" cx="235" cy="225" r="34" fill="none" stroke="#059669" stroke-width="7"/><line x1="260" y1="250" x2="295" y2="285" stroke="#059669" stroke-width="9" stroke-linecap="round"/></svg><p>Every answer should show its page</p></div></section>
-<section class="q reveal"><b>Research question.</b> Can retrieval plus reranking find the right page, and do the citations actually support the answer?</section>
-<section class="grid reveal"><article class="card" style="--c:#2563eb"><span>Recall at 3</span><strong>1.000</strong><small>reranked</small></article><article class="card" style="--c:#b45309"><span>Citation precision</span><strong>0.347</strong><small>honest weak point</small></article><article class="card" style="--c:#059669"><span>McNemar p</span><strong>0.500</strong><small>no significant gain</small></article><article class="card" style="--c:#2563eb"><span>Focus</span><strong>Citations</strong><small>verify, do not trust</small></article></section>
-<h2 class="reveal">How it works</h2><section class="steps reveal"><article class="step" style="--c:#2563eb"><b>01</b><h3>Read the document</h3></article><article class="step" style="--c:#b45309"><b>02</b><h3>Retrieve pages</h3></article><article class="step" style="--c:#059669"><b>03</b><h3>Rerank evidence</h3></article><article class="step" style="--c:#2563eb"><b>04</b><h3>Answer with citations</h3></article></section>
-<h2 class="reveal">Measured comparison</h2><section class="reveal"><table><tr><th>Method or set</th><th>Result</th><th>Reading</th></tr><tr><td>Reranked retrieval</td><td><b>Recall at 3 equals 1.000</b></td><td>Finds the page</td></tr><tr><td>Citations</td><td><b>Precision 0.347</b></td><td>Often points to weak support</td></tr><tr><td>Statistical test</td><td><b>p equals 0.500</b></td><td>Gain not significant</td></tr></table></section>
-<section class="limit reveal"><b>Honest limits.</b> Retrieval is strong and citation precision is weak. Both numbers stay on the page.</section>
-<footer>Built and measured by Malahil Ghauri, BS AI student at The Islamia University of Bahawalpur. Code, docs, claims ledger and reproduction notes live in the repository.<br>
-<a href="https://github.com/malahilghauri-design/multimodal-doc-agent">github.com/malahilghauri-design/multimodal-doc-agent</a></footer></main>
-<script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
-</body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multimodal Document Agent — Malahil Ghauri</title>
+<meta name="description" content="Offline document question answering that cites the exact table or figure, measured on the JudgeBench paper.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#eef0ea;color:#1d2a38;font-family:Verdana,Geneva,sans-serif;line-height:1.65;font-size:15.5px}
+a{color:#8c3b12}.skip{position:absolute;left:-999px;top:0;background:#1d2a38;color:#fff;padding:10px 16px;z-index:20}.skip:focus{left:12px;top:12px}
+:focus-visible{outline:3px solid #c05621;outline-offset:3px}
+nav{position:sticky;top:0;z-index:10;background:#fdfcf7;border-bottom:3px solid #1d2a38}
+nav .in{max-width:1060px;margin:auto;display:flex;gap:20px;flex-wrap:wrap;align-items:center;padding:11px 20px}
+nav b{font-family:Georgia,serif;font-size:18px}nav a{text-decoration:none;font-weight:700;font-size:13.5px;color:#31517a}
+main{max-width:1060px;margin:auto;padding:0 20px 70px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;padding:50px 0 6px;align-items:center}
+h1{font-family:Georgia,serif;font-weight:600;font-size:clamp(40px,6.4vw,64px);line-height:1.05;margin:0 0 14px}
+h1 em{color:#c05621;font-style:italic}
+.lede{font-size:17.5px;color:#40536a;max-width:560px}
+.by{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#8c3b12;font-weight:700;margin-top:18px}
+.page{background:#fdfcf7;border:1.5px solid #b9c2c9;box-shadow:10px 12px 0 #d6dcd2;padding:22px;position:relative;overflow:hidden}
+.page h3{font-family:Georgia,serif;margin:0 0 12px;font-size:17px}
+.scanline{position:absolute;left:0;right:0;height:44px;background:linear-gradient(180deg,transparent,rgba(192,86,33,.16),transparent);animation:scan 4.6s ease-in-out infinite;pointer-events:none}
+@keyframes scan{0%,100%{top:-44px}50%{top:100%}}
+.ev{display:grid;grid-template-columns:74px 1fr;gap:12px;padding:11px 0;border-top:1px solid #e2e4da;align-items:start}
+.tag{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-align:center;padding:4px 2px;border:1.5px solid}
+.tag.t{color:#31517a;border-color:#31517a}.tag.f{color:#17603c;border-color:#17603c}.tag.x{color:#8c3b12;border-color:#8c3b12}
+.ev p{margin:0;font-size:14px}.ev cite{color:#8c3b12;font-weight:700;font-style:normal}
+.mini{border-collapse:collapse;font-size:12.5px;margin-top:6px}.mini td,.mini th{border:1px solid #c9d1d8;padding:3px 9px}
+section{margin:56px 0}h2{font-family:Georgia,serif;font-weight:600;font-size:clamp(27px,4vw,37px);margin:0 0 8px}
+.sub{color:#40536a;max-width:800px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+button{font:inherit;font-size:14px;font-weight:700;cursor:pointer;border:1.5px solid #31517a;background:#fdfcf7;color:#31517a;padding:9px 17px;border-radius:3px;transition:background .15s,color .15s}
+button[aria-pressed="true"]{background:#31517a;color:#fff}
+.panel{background:#fdfcf7;border:1.5px solid #b9c2c9;border-left:7px solid #c05621;padding:24px}
+.bar-row{display:grid;grid-template-columns:210px 1fr 120px;gap:14px;align-items:center;margin:15px 0}
+.track{height:18px;background:#e4e8df}.fill{height:100%;background:#31517a;transition:width .55s ease}
+.fill.rust{background:#c05621}.fill.green{background:#17603c}
+table{width:100%;border-collapse:collapse;background:#fdfcf7;font-size:14.5px}
+caption{text-align:left;font-weight:700;padding:10px 0}
+th,td{border:1px solid #c9d1d8;padding:11px 12px;text-align:left}th{background:#1d2a38;color:#fdfcf7}
+.wrap{overflow-x:auto;margin-top:20px}
+select{font:inherit;padding:10px 14px;border:1.5px solid #31517a;background:#fdfcf7;max-width:100%;border-radius:3px}
+.qlist{list-style:none;padding:0;display:grid;gap:8px}
+.qlist li{display:flex;justify-content:space-between;gap:16px;background:#fdfcf7;border:1px solid #d6dcd2;padding:11px 15px;font-size:14px;flex-wrap:wrap}
+.rank{font-family:Georgia,serif;font-weight:700;color:#17603c;white-space:nowrap}
+.limits{background:#fdf3e7;border:1.5px solid #c05621;padding:28px}.limits h2{color:#8c3b12}.limits li{margin:9px 0}
+footer{border-top:1.5px solid #b9c2c9;padding-top:18px;color:#40536a;font-size:13.5px}
+code{background:#e4e8df;padding:1px 6px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.bar-row{grid-template-columns:1fr;gap:5px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Sections"><div class="in"><b>Multimodal Document Agent</b><a href="#conditions">Conditions</a><a href="#ablation">Ablation</a><a href="#questions">Questions</a><a href="#limits">Limits</a></div></nav>
+<main id="main">
+<header class="hero"><div>
+<h1>Answers that cite the <em>table</em>, not just the text.</h1>
+<p class="lede">Ask a research paper a question and get the exact table row, figure caption or paragraph it came from. No vision model, no API key, no internet: the whole agent runs offline on a laptop.</p>
+<p class="by">Malahil Ghauri · BS Artificial Intelligence · Islamia University of Bahawalpur</p>
+</div>
+<div class="page" aria-label="Illustration of evidence items in the index">
+<div class="scanline" aria-hidden="true"></div>
+<h3>One index, 347 evidence items</h3>
+<div class="ev"><span class="tag t">Table</span><div><p>8 tables kept as structured markdown, searched on title, headers and row labels.</p>
+<table class="mini"><tr><th>Model</th><th>Overall</th></tr><tr><td>GPT-4o, vanilla</td><td>50.86</td></tr></table>
+<p><cite>[Table 1, p. 7]</cite></p></div></div>
+<div class="ev"><span class="tag f">Figure</span><div><p>4 figures represented by caption plus the paragraph that discusses them. Vector drawings have no pixels to describe, and the page says so.</p><p><cite>[Figure 2, p. 4]</cite></p></div></div>
+<div class="ev"><span class="tag x">Text</span><div><p>335 paragraphs. Answers quote the sentence sharing the most words with the question, not the first 300 characters.</p><p><cite>[p. 3]</cite></p></div></div>
+</div></header>
+
+<section id="conditions"><h2>Keeping tables and figures is the result</h2>
+<p class="sub">JudgeBench paper, 27 pages, 12 hand-written questions, k = 3, same questions paired across conditions. Pick a condition. Intervals are 95 percent percentile bootstrap over questions, 10,000 resamples, seed 42.</p>
+<div class="btns" role="group" aria-label="Condition" id="cbtns"></div>
+<div class="panel" aria-live="polite"><p id="cname" style="font-weight:700;margin-top:0"></p>
+<div class="bar-row"><span>Recall at 3</span><div class="track"><div class="fill" id="barR"></div></div><b id="valR"></b></div>
+<div class="bar-row"><span>Answer hit rate</span><div class="track"><div class="fill green" id="barH"></div></div><b id="valH"></b></div>
+<div class="bar-row"><span>Citation precision</span><div class="track"><div class="fill rust" id="barC"></div></div><b id="valC"></b></div>
+<p id="cnote"></p></div>
+<div class="wrap"><table><caption>Headline results, from results/results.json and results/headline.csv</caption>
+<thead><tr><th>Condition</th><th>Method</th><th>Recall at 3</th><th>Answer hit</th><th>Citation precision</th></tr></thead>
+<tbody>
+<tr><td>B0</td><td>Text paragraphs only, same retriever</td><td>0.083 (1/12)</td><td>not scored</td><td>not scored</td></tr>
+<tr><td>B1</td><td>Tables and figures indexed, TF-IDF plus BM25, RRF, modality boosts</td><td>0.833 (10/12)</td><td>0.833</td><td>0.278</td></tr>
+<tr><td>P1</td><td>B1 plus cross-encoder reranking of top 10</td><td>1.000 (12/12)</td><td>1.000</td><td>0.347</td></tr>
+</tbody></table></div>
+<p class="sub">Read the gain honestly: P1 over B1 is 2 questions, exact McNemar p = 0.500, not significant at n = 12. The reranked interval [1.000, 1.000] only reflects that all 12 are correct. Citation precision 0.347 sits near this setup's 0.333 ceiling, because one gold citation is returned among three.</p>
+</section>
+
+<section id="ablation"><h2>Which parts do the work?</h2>
+<p class="sub">One setting changed at a time from the shipped default, same 12 questions, no reranker except the last row. Choose a setting.</p>
+<label for="abl"><b>Ablation setting</b></label><br><select id="abl"></select>
+<div class="panel" style="margin-top:16px" aria-live="polite">
+<div class="bar-row"><span>Recall at 3</span><div class="track"><div class="fill" id="aR"></div></div><b id="avR"></b></div>
+<div class="bar-row"><span>Answer hit</span><div class="track"><div class="fill green" id="aH"></div></div><b id="avH"></b></div>
+<div class="bar-row"><span>Citation precision</span><div class="track"><div class="fill rust" id="aC"></div></div><b id="avC"></b></div>
+<p id="anote"></p></div>
+<p class="sub">The boosts do real work: removing them drops recall to 0.417. BM25 only and RRF k = 10 each beat the default by one question, within noise on 12 questions, so the default was kept.</p>
+</section>
+
+<section id="questions"><h2>Every question, and where its evidence ranked</h2>
+<p class="sub">Gold rank under the reranked system. Table and figure questions rank first; the two text questions the lexical pipeline missed now rank third.</p>
+<ul class="qlist" id="qlist"></ul>
+<div class="wrap"><table><caption>Results by gold evidence kind, reranked</caption>
+<thead><tr><th>Gold kind</th><th>n</th><th>Recall at 3</th><th>Answer hit</th><th>Citation precision</th><th>Text-only recall at 3</th></tr></thead>
+<tbody>
+<tr><td>Table</td><td>6</td><td>1.000</td><td>1.000</td><td>0.361</td><td>0.000</td></tr>
+<tr><td>Figure</td><td>3</td><td>1.000</td><td>1.000</td><td>0.333</td><td>0.000</td></tr>
+<tr><td>Text</td><td>3</td><td>1.000</td><td>1.000</td><td>0.333</td><td>0.333</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="limits" class="limits"><h2>Honest limits</h2><ul>
+<li>One paper, 12 questions, only 3 of them text questions. The 1.000 does not generalise on this evidence, and the reranker blend weight was chosen on the same 12 questions.</li>
+<li>Figures are caption plus context, never pixels. The agent cannot read a chart's bars or axes.</li>
+<li>The reranker only reorders the top 10 lexical hits. Gold evidence ranked below 10th could never be rescued.</li>
+<li>Cost: about 87 MB one-off model download and 111.8 seconds plus 4.2 seconds load for the reranked evaluation, against about 4.5 seconds lexical. CPU only, no API cost.</li>
+<li>Table detection depends on the pinned PyMuPDF 2.2, which finds all 8 tables; an older pin found only 3.</li>
+</ul>
+<p>Reproduce: <code>python -m scripts.ingest --pdf data/judgebench.pdf --out data/evidence.jsonl</code>, then <code>python -m scripts.run_evaluation</code> (add <code>--no-rerank</code> for lexical only) and <code>python -m scripts.ablation --rerank</code>.</p>
+</section>
+<footer>Malahil Ghauri. Evidence in results/results.json, results/headline.csv, results/ablation.json, docs/CLAIMS_LEDGER.md and docs/FAILURE_ANALYSIS.md. <a href="https://github.com/malahilghauri-design/multimodal-doc-agent">Repository</a></footer>
+</main>
+<script>
+"use strict";
+const conds=[
+{n:"B0 — text paragraphs only",r:0.083,rv:"0.083 (1/12)",h:null,hv:"not scored",c:null,cv:"not scored",note:"Same retriever, tables and figures removed. Recall collapses: the evidence was never in the index."},
+{n:"B1 — multimodal lexical",r:0.833,rv:"0.833 (10/12)",h:0.833,hv:"0.833",c:0.278,cv:"0.278",note:"TF-IDF plus BM25 fused by reciprocal rank fusion, with modality boosts. Misses two text paragraphs, ranked 4th and 5th."},
+{n:"P1 — B1 plus cross-encoder reranking",r:1,rv:"1.000 (12/12)",h:1,hv:"1.000",c:0.347,cv:"0.347",note:"Reranks the top 10, blending lexical score with the better of passage and sentence scores. Gain over B1 is 2 questions, p = 0.500."}];
+const cb=document.getElementById("cbtns");
+function bars(pairs){pairs.forEach(([b,v,x,t])=>{document.getElementById(b).style.width=x===null?"0%":(x*100)+"%";document.getElementById(v).textContent=t;});}
+function setCond(i){const d=conds[i];[...cb.children].forEach((c,j)=>c.setAttribute("aria-pressed",String(i===j)));
+document.getElementById("cname").textContent=d.n;
+bars([["barR","valR",d.r,d.rv],["barH","valH",d.h,d.hv],["barC","valC",d.c,d.cv]]);
+document.getElementById("cnote").textContent=d.note;}
+conds.forEach((d,i)=>{const b=document.createElement("button");b.type="button";b.textContent=d.n.split(" — ")[0];
+b.setAttribute("aria-pressed",String(i===2));b.addEventListener("click",()=>setCond(i));cb.appendChild(b);});
+setCond(2);
+const abl=[
+["TF-IDF only",0.75,0.75,0.25,"Dropping BM25 costs one question against the default."],
+["BM25 only",0.917,0.917,0.319,"Beats the default by one question. Within noise at n = 12."],
+["RRF, no boosts",0.417,0.417,0.139,"The collapse that proves the boosts matter."],
+["RRF default (k = 60, boosts on)",0.833,0.833,0.278,"The shipped lexical configuration."],
+["RRF k = 10",0.917,0.917,0.306,"One question above default; reranked, it also reaches 1.000."],
+["RRF k = 30",0.833,0.833,0.278,"Same as default."],
+["RRF k = 100",0.833,0.833,0.278,"Same as default."],
+["Specific reference boost 1x",0.583,0.583,0.194,"Naming Figure 2 must boost Figure 2. Removing it costs three questions."],
+["Specific reference boost 5x",0.833,0.833,0.278,"Stronger boost changes nothing further."],
+["Modality boost 1x",0.833,0.833,0.278,"The one boost that changes nothing on this set."],
+["Value boost 1x",0.667,0.667,0.222,"Numbers live in tables; removing the value boost costs two questions."],
+["RRF default plus reranker",1,1,0.347,"The shipped system."]];
+const sel=document.getElementById("abl");
+abl.forEach((a,i)=>{const o=document.createElement("option");o.value=i;o.textContent=a[0];sel.appendChild(o);});
+function setAbl(i){const a=abl[i];bars([["aR","avR",a[1],a[1].toFixed(3)],["aH","avH",a[2],a[2].toFixed(3)],["aC","avC",a[3],a[3].toFixed(3)]]);
+document.getElementById("anote").textContent=a[4];}
+sel.addEventListener("change",()=>setAbl(+sel.value));sel.value="3";setAbl(3);
+const qs=[
+["What is the overall accuracy of GPT-4o with the vanilla prompt on JudgeBench?",1],
+["What is the overall accuracy of the Arena-Hard judge on JudgeBench?",1],
+["What is the coding accuracy of o3-mini high on JudgeBench?",1],
+["What is the overall accuracy of Skywork-Reward-Gemma-2-27B as a reward model?",1],
+["What is the overall accuracy of Claude-3.5-Sonnet as a solver?",1],
+["What score does Prometheus2-7b get?",1],
+["What does Figure 2 show?",1],["What does Figure 1 compare?",1],["What does Figure 3 compare?",1],
+["How many response pairs does JudgeBench contain?",2],
+["What are the four categories in JudgeBench?",3],
+["How does GPT-4o perform on JudgeBench compared to random guessing?",3]];
+document.getElementById("qlist").innerHTML=qs.map(([q,r])=>"<li><span>"+q+"</span><span class='rank'>gold rank "+r+"</span></li>").join("");
+</script></body></html>
